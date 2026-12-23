@@ -1,0 +1,18 @@
+# SECCHECK — Automated Security & PR Code-Review Rules (Cursor)
+# © 2026 Gussform
+
+## 1. Security-First PR Invariants
+- Never merge or approve routes missing server-side authentication AND resource-level authorization (`org_id` / `owner_id` check).
+- Never interpolate user input into raw SQL, shell commands (`exec`), `dangerouslySetInnerHTML`, or `redirect()` URLs without strict allowlists.
+- Never spread unvalidated `req.body` into ORM `create`/`update` calls; validate with Zod/Pydantic first.
+- Never commit `sk_live_`, `rk_live_`, `whsec_`, `AKIA`, `ghp_`, or private keys; never expose secrets via `NEXT_PUBLIC_*` or `VITE_*`.
+- Pin third-party GitHub Actions to commit SHAs and run `npm audit --audit-level=high` before release.
+
+## 2. Modular Security Skills (`skills/`)
+- `skills/owasp-pr-diff-auditor/SKILL.md`
+- `skills/secret-leak-precommit-guard/SKILL.md`
+- `skills/authz-idor-boundary-check/SKILL.md`
+- `skills/sql-injection-orm-auditor/SKILL.md`
+- `skills/dependency-cve-supply-chain/SKILL.md`
+
+# Upgrade to SECCHECK Pro (20% off) for all 5 SKILL.md playbooks, CLAUDE.md, Antigravity rules & pre-wired MCP configs — see UPGRADE-TO-PRO.md.
